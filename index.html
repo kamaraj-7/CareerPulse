@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Career Pulse | Ultimate Career Suite</title>
+    <title>Career Pulse | Dynamic Learning Engine</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -38,28 +38,26 @@
         .glass-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 24px; padding: 2rem; transition: var(--transition); position: relative; overflow: hidden; margin-bottom: 2rem; }
         .glass-card:hover { border-color: var(--primary); }
 
-        /* Job Tracker */
-        .tracker-layout { display: grid; grid-template-columns: 380px 1fr; gap: 2rem; }
-        .input-group { background: rgba(255,255,255,0.03); border: 1px solid var(--card-border); border-radius: 12px; padding: 0.5rem; display: flex; gap: 0.5rem; margin-bottom: 1rem; }
-        .input-group input { background: transparent; border: none; color: white; padding: 0.5rem 1rem; flex: 1; outline: none; }
-        .btn-icon { background: var(--primary); color: var(--bg-dark); border: none; width: 40px; height: 40px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 700; }
-        .tag { background: rgba(255,255,255,0.05); border: 1px solid var(--card-border); padding: 0.4rem 1rem; border-radius: 100px; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.5rem; margin: 0.25rem; }
-        .job-item { background: rgba(255,255,255,0.02); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.5rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; transition: var(--transition); }
-        .job-item:hover { background: rgba(0, 200, 150, 0.05); border-color: var(--primary); }
+        /* Search Engine */
+        .search-hero { text-align: center; padding: 4rem 0; background: radial-gradient(circle at center, rgba(0, 200, 150, 0.1) 0%, transparent 70%); }
+        .search-box { max-width: 700px; margin: 2rem auto; position: relative; }
+        .search-box input { width: 100%; padding: 1.5rem 4rem 1.5rem 2rem; background: var(--card-bg); border: 2px solid var(--card-border); border-radius: 100px; color: white; font-size: 1.2rem; outline: none; transition: var(--transition); }
+        .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 30px var(--primary-glow); }
+        .search-box button { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: var(--primary); border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; color: var(--bg-dark); font-size: 1.2rem; }
 
-        /* Syllabus & Notes */
-        .tech-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
-        .tech-btn { background: var(--card-bg); border: 1px solid var(--card-border); padding: 1.5rem; border-radius: 20px; text-align: center; cursor: pointer; transition: var(--transition); }
-        .tech-btn:hover, .tech-btn.active { border-color: var(--primary); background: rgba(0, 200, 150, 0.1); transform: translateY(-5px); }
-        .tech-btn i { font-size: 2rem; color: var(--primary); margin-bottom: 1rem; display: block; }
-        .notes-content { background: #0d1117; border-radius: 20px; padding: 2.5rem; border: 1px solid var(--card-border); }
-        .notes-content h2 { color: var(--primary); margin-bottom: 1.5rem; }
-        .notes-content ul { margin-left: 1.5rem; margin-bottom: 1.5rem; }
-        .notes-content li { margin-bottom: 0.5rem; color: var(--text-gray); }
+        /* Dynamic Content */
+        .content-grid { display: grid; grid-template-columns: 1fr 400px; gap: 2rem; }
+        .notes-area { background: #0d1117; border-radius: 24px; padding: 3rem; border: 1px solid var(--card-border); }
+        .notes-area h2 { color: var(--primary); margin-bottom: 2rem; font-size: 2.5rem; }
+        .notes-area h3 { margin: 1.5rem 0 1rem; color: white; }
+        .notes-area p, .notes-area li { color: var(--text-gray); margin-bottom: 0.8rem; }
+
+        /* Creator Mode */
+        .creator-form { display: grid; gap: 1rem; }
+        .creator-form input, .creator-form textarea { background: rgba(255,255,255,0.03); border: 1px solid var(--card-border); padding: 1rem; border-radius: 12px; color: white; outline: none; }
 
         /* Mock Test */
-        .test-container { max-width: 800px; margin: 0 auto; }
-        .option-btn { width: 100%; text-align: left; padding: 1.2rem; background: rgba(255,255,255,0.03); border: 1px solid var(--card-border); border-radius: 12px; color: white; margin-bottom: 1rem; cursor: pointer; transition: var(--transition); font-size: 1rem; }
+        .option-btn { width: 100%; text-align: left; padding: 1.2rem; background: rgba(255,255,255,0.03); border: 1px solid var(--card-border); border-radius: 12px; color: white; margin-bottom: 1rem; cursor: pointer; transition: var(--transition); }
         .option-btn:hover { border-color: var(--primary); background: rgba(255,255,255,0.08); }
         .option-btn.correct { background: rgba(0, 200, 150, 0.2); border-color: var(--primary); }
         .option-btn.wrong { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; }
@@ -67,9 +65,13 @@
         .btn-primary { background: var(--primary); color: var(--bg-dark); padding: 1rem 2.5rem; border-radius: 12px; font-weight: 800; border: none; cursor: pointer; transition: var(--transition); text-transform: uppercase; letter-spacing: 1px; }
         .btn-primary:hover { transform: scale(1.05); box-shadow: 0 0 30px var(--primary-glow); }
 
+        /* Progress Tracker */
+        .progress-bar { height: 8px; background: var(--card-border); border-radius: 10px; overflow: hidden; margin: 1rem 0; }
+        .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 1s ease; }
+
         footer { background: var(--primary); color: var(--bg-dark); padding: 1rem; text-align: center; font-weight: 700; position: fixed; bottom: 0; width: 100%; z-index: 100; }
 
-        @media (max-width: 1000px) { .tracker-layout { grid-template-columns: 1fr; } nav { padding: 1rem 2rem; } }
+        @media (max-width: 1000px) { .content-grid { grid-template-columns: 1fr; } nav { padding: 1rem 2rem; } }
     </style>
 </head>
 <body>
@@ -77,98 +79,91 @@
 <nav>
     <div class="logo"><i class="fas fa-bolt"></i> CAREERPULSE PRO</div>
     <div class="nav-links">
-        <a class="nav-link active" onclick="switchView('tracker')">Job Tracker</a>
-        <a class="nav-link" onclick="switchView('syllabus')">Syllabus & Notes</a>
-        <a class="nav-link" onclick="switchView('mock')">Mock Test</a>
+        <a class="nav-link active" onclick="switchView('learning')">Learning Engine</a>
+        <a class="nav-link" onclick="switchView('tracker')">Job Tracker</a>
+        <a class="nav-link" onclick="switchView('creator')">Creator Mode</a>
     </div>
 </nav>
 
 <div class="container">
-    <!-- JOB TRACKER -->
-    <section id="tracker-view" class="view-section active">
-        <div class="tracker-layout">
-            <aside>
-                <div class="glass-card">
-                    <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-search-location" style="color: var(--primary); margin-right: 10px;"></i> Search Filters</h3>
-                    
-                    <label style="font-size: 0.7rem; color: var(--text-gray); font-weight: 800; text-transform: uppercase;">Companies</label>
-                    <div class="input-group">
-                        <input type="text" id="company-input" placeholder="e.g. Microsoft">
-                        <button class="btn-icon" onclick="addPref('company')"><i class="fas fa-plus"></i></button>
-                    </div>
-                    <div id="company-tags" style="margin-bottom: 1.5rem;"></div>
-
-                    <label style="font-size: 0.7rem; color: var(--text-gray); font-weight: 800; text-transform: uppercase;">Locations</label>
-                    <div class="input-group">
-                        <input type="text" id="location-input" placeholder="e.g. Bangalore, Remote">
-                        <button class="btn-icon" onclick="addPref('location')"><i class="fas fa-plus"></i></button>
-                    </div>
-                    <div id="location-tags" style="margin-bottom: 1.5rem;"></div>
-
-                    <label style="font-size: 0.7rem; color: var(--text-gray); font-weight: 800; text-transform: uppercase;">Roles</label>
-                    <div class="input-group">
-                        <input type="text" id="role-input" placeholder="e.g. .NET Developer">
-                        <button class="btn-icon" onclick="addPref('role')"><i class="fas fa-plus"></i></button>
-                    </div>
-                    <div id="role-tags" style="margin-bottom: 2rem;"></div>
-
-                    <button class="btn-primary" style="width: 100%;" onclick="scanJobs()">SCAN FOR JOBS</button>
-                </div>
-            </aside>
-            <main>
-                <div class="glass-card" style="min-height: 500px;">
-                    <h2 style="margin-bottom: 2rem;">Matching Opportunities</h2>
-                    <div id="job-feed">
-                        <div style="text-align: center; padding: 5rem 0; color: var(--text-gray);">
-                            <i class="fas fa-radar" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.2;"></i>
-                            <p>Configure filters and start scanning to find jobs.</p>
-                        </div>
-                    </div>
-                </div>
-            </main>
-        </div>
-    </section>
-
-    <!-- SYLLABUS & NOTES -->
-    <section id="syllabus-view" class="view-section">
-        <div class="tech-grid">
-            <div class="tech-btn active" onclick="showNotes('csharp', this)"><i class="fas fa-hashtag"></i><span>C#</span></div>
-            <div class="tech-btn" onclick="showNotes('dotnet', this)"><i class="fas fa-cubes"></i><span>.NET</span></div>
-            <div class="tech-btn" onclick="showNotes('python', this)"><i class="fab fa-python"></i><span>Python</span></div>
-            <div class="tech-btn" onclick="showNotes('html', this)"><i class="fab fa-html5"></i><span>HTML</span></div>
-            <div class="tech-btn" onclick="showNotes('css', this)"><i class="fab fa-css3-alt"></i><span>CSS</span></div>
-        </div>
-        <div class="notes-content" id="notes-display">
-            <!-- Notes injected here -->
-        </div>
-    </section>
-
-    <!-- MOCK TEST -->
-    <section id="mock-view" class="view-section">
-        <div class="test-container">
-            <div class="glass-card" id="test-setup">
-                <h2 style="text-align: center; margin-bottom: 2rem;">Select Test Subject</h2>
-                <div class="tech-grid">
-                    <div class="tech-btn" onclick="startTest('csharp')">C#</div>
-                    <div class="tech-btn" onclick="startTest('python')">Python</div>
-                    <div class="tech-btn" onclick="startTest('web')">Web Dev</div>
-                </div>
+    <!-- LEARNING ENGINE (SEARCH DRIVEN) -->
+    <section id="learning-view" class="view-section active">
+        <div class="search-hero">
+            <h1>What do you want to <span>master</span> today?</h1>
+            <div class="search-box">
+                <input type="text" id="global-search" placeholder="Search language (e.g. Python, C#, React, Java)..." onkeypress="if(event.key==='Enter') performSearch()">
+                <button onclick="performSearch()"><i class="fas fa-search"></i></button>
             </div>
+            <div id="search-suggestions" style="color: var(--text-gray); font-size: 0.9rem;">
+                Try: Python, C#, .NET, HTML, CSS, JavaScript, Java, SQL
+            </div>
+        </div>
 
-            <div class="glass-card" id="test-active" style="display: none;">
+        <div id="learning-content" style="display: none;">
+            <div class="content-grid">
+                <div class="notes-area" id="dynamic-notes">
+                    <!-- Notes injected here -->
+                </div>
+                <aside>
+                    <div class="glass-card">
+                        <h3>Mastery Progress</h3>
+                        <div class="progress-bar"><div class="progress-fill" id="mastery-fill"></div></div>
+                        <p id="mastery-text" style="font-size: 0.8rem; color: var(--text-gray);">0% Completed</p>
+                    </div>
+                    <div class="glass-card" id="test-card">
+                        <h3>Quick Assessment</h3>
+                        <p style="color: var(--text-gray); margin-bottom: 1.5rem; font-size: 0.9rem;">Test your knowledge on <span id="test-subject-name" style="color: var(--primary);"></span></p>
+                        <button class="btn-primary" style="width: 100%;" onclick="startDynamicTest()">START TEST</button>
+                    </div>
+                </aside>
+            </div>
+        </div>
+
+        <!-- Dynamic Test Modal -->
+        <div id="test-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; padding: 2rem;">
+            <div class="glass-card" style="max-width: 800px; margin: 4rem auto;">
                 <div style="display: flex; justify-content: space-between; margin-bottom: 2rem;">
-                    <span id="test-progress" style="color: var(--primary); font-weight: 800;">Question 1/5</span>
-                    <span id="test-score" style="color: var(--text-gray);">Score: 0</span>
+                    <h2 id="modal-q-title">Question 1</h2>
+                    <button onclick="closeTest()" style="background: none; border: none; color: white; cursor: pointer; font-size: 1.5rem;">&times;</button>
                 </div>
-                <h3 id="question-text" style="font-size: 1.5rem; margin-bottom: 2rem;"></h3>
-                <div id="options-container"></div>
-                <div id="test-feedback" style="margin-top: 1.5rem; font-weight: 700; text-align: center;"></div>
+                <h3 id="modal-q-text" style="margin-bottom: 2rem;"></h3>
+                <div id="modal-options"></div>
+                <div id="modal-feedback" style="margin-top: 1.5rem; text-align: center; font-weight: 700;"></div>
             </div>
+        </div>
+    </section>
 
-            <div class="glass-card" id="test-result" style="display: none; text-align: center;">
-                <h2 style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;">Test Complete!</h2>
-                <p id="final-score" style="font-size: 1.5rem; margin-bottom: 2rem;"></p>
-                <button class="btn-primary" onclick="resetTest()">Try Another Subject</button>
+    <!-- JOB TRACKER -->
+    <section id="tracker-view" class="view-section">
+        <div class="glass-card">
+            <h2>Dynamic Job Monitoring</h2>
+            <p style="color: var(--text-gray); margin-bottom: 2rem;">Track companies, roles, and locations globally.</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                <input type="text" id="track-company" placeholder="Company" style="background: var(--bg-dark); border: 1px solid var(--card-border); padding: 1rem; border-radius: 12px; color: white;">
+                <input type="text" id="track-role" placeholder="Role" style="background: var(--bg-dark); border: 1px solid var(--card-border); padding: 1rem; border-radius: 12px; color: white;">
+                <input type="text" id="track-loc" placeholder="Location" style="background: var(--bg-dark); border: 1px solid var(--card-border); padding: 1rem; border-radius: 12px; color: white;">
+                <button class="btn-primary" onclick="scanJobs()">SCAN NOW</button>
+            </div>
+            <div id="job-results"></div>
+        </div>
+    </section>
+
+    <!-- CREATOR MODE -->
+    <section id="creator-view" class="view-section">
+        <div class="glass-card">
+            <h2>Creator Mode</h2>
+            <p style="color: var(--text-gray); margin-bottom: 2rem;">Add your own languages, notes, and test questions to the engine.</p>
+            <div class="creator-form">
+                <input type="text" id="create-lang" placeholder="Language Name (e.g. Go, Rust)">
+                <textarea id="create-notes" placeholder="Notes (HTML supported)" rows="5"></textarea>
+                <div style="border: 1px solid var(--card-border); padding: 1.5rem; border-radius: 12px;">
+                    <h4>Add Test Question</h4>
+                    <input type="text" id="create-q" placeholder="Question" style="width: 100%; margin: 1rem 0;">
+                    <input type="text" id="create-o1" placeholder="Option 1 (Correct)" style="width: 100%; margin-bottom: 0.5rem;">
+                    <input type="text" id="create-o2" placeholder="Option 2" style="width: 100%; margin-bottom: 0.5rem;">
+                    <input type="text" id="create-o3" placeholder="Option 3" style="width: 100%; margin-bottom: 0.5rem;">
+                </div>
+                <button class="btn-primary" onclick="saveCustomContent()">SAVE TO ENGINE</button>
             </div>
         </div>
     </section>
@@ -177,55 +172,34 @@
 <footer>Still Got Doubts? Call +91 844-844-0710</footer>
 
 <script>
-    let state = {
-        companies: ['Google', 'Microsoft'],
-        locations: ['Bangalore', 'Remote'],
-        roles: ['.NET Developer', 'Python Dev'],
-        currentTech: 'csharp',
-        test: { subject: '', qIndex: 0, score: 0, active: false }
-    };
-
-    const notesData = {
-        csharp: {
-            title: "C# Programming Notes",
-            content: `<h3>Core Concepts</h3><ul><li><b>CLR:</b> Common Language Runtime handles execution.</li><li><b>Value vs Reference:</b> Structs are value types, Classes are reference types.</li><li><b>LINQ:</b> Language Integrated Query for data manipulation.</li></ul><h3>Advanced Topics</h3><ul><li><b>Async/Await:</b> Non-blocking operations.</li><li><b>Delegates:</b> Type-safe function pointers.</li></ul>`
+    // Database
+    let engineData = {
+        'python': {
+            notes: `<h2>Python Mastery</h2><h3>Introduction</h3><p>Python is a high-level, interpreted language known for its readability.</p><h3>Key Features</h3><ul><li>Dynamic Typing</li><li>Automatic Memory Management</li><li>Large Standard Library</li></ul><h3>Advanced Concepts</h3><p>Decorators, Generators, and Context Managers are essential for pro-level Python.</p>`,
+            questions: [
+                { q: "What is the output of 2**3?", a: ["8", "6", "9"], c: 0 },
+                { q: "Which keyword is used for functions?", a: ["def", "func", "define"], c: 0 },
+                { q: "Is Python case-sensitive?", a: ["Yes", "No", "Depends"], c: 0 }
+            ]
         },
-        dotnet: {
-            title: ".NET Framework & Core",
-            content: `<h3>Architecture</h3><ul><li><b>ASP.NET Core:</b> Cross-platform, high-performance framework.</li><li><b>Entity Framework:</b> Object-Relational Mapper (ORM).</li><li><b>Middleware:</b> Software components assembled into an app pipeline.</li></ul>`
-        },
-        python: {
-            title: "Python Development",
-            content: `<h3>Basics</h3><ul><li><b>Dynamic Typing:</b> Types are determined at runtime.</li><li><b>List Comprehensions:</b> Concise way to create lists.</li></ul><h3>Libraries</h3><ul><li><b>Pandas:</b> Data manipulation and analysis.</li><li><b>Django/Flask:</b> Web development frameworks.</li></ul>`
-        },
-        html: {
-            title: "HTML5 Essentials",
-            content: `<h3>Semantic HTML</h3><ul><li><b>&lt;header&gt;, &lt;footer&gt;, &lt;article&gt;:</b> Meaningful structure.</li><li><b>Forms:</b> Input types, validation, and attributes.</li></ul>`
-        },
-        css: {
-            title: "Modern CSS3",
-            content: `<h3>Layouts</h3><ul><li><b>Flexbox:</b> One-dimensional layout model.</li><li><b>Grid:</b> Two-dimensional layout system.</li></ul><h3>Styling</h3><ul><li><b>Variables:</b> Custom properties for reusability.</li><li><b>Animations:</b> Keyframes and transitions.</li></ul>`
+        'csharp': {
+            notes: `<h2>C# Pro Notes</h2><h3>Overview</h3><p>C# is a modern, object-oriented language developed by Microsoft.</p><h3>Core Pillars</h3><ul><li>Encapsulation</li><li>Inheritance</li><li>Polymorphism</li></ul><h3>Modern C#</h3><p>LINQ and Async/Await have revolutionized how we write C# code.</p>`,
+            questions: [
+                { q: "What is the base class for all types?", a: ["Object", "Base", "Root"], c: 0 },
+                { q: "Which keyword handles exceptions?", a: ["try", "catch", "error"], c: 0 },
+                { q: "Is C# compiled to Machine Code directly?", a: ["No (IL)", "Yes", "Maybe"], c: 0 }
+            ]
         }
     };
 
-    const questions = {
-        csharp: [
-            { q: "What is the base class for all types in C#?", a: ["Object", "Base", "Root"], c: 0 },
-            { q: "Which keyword is used to handle exceptions?", a: ["catch", "try", "error"], c: 1 },
-            { q: "Is C# a case-sensitive language?", a: ["Yes", "No", "Depends"], c: 0 }
-        ],
-        python: [
-            { q: "Which keyword is used to define a function?", a: ["func", "def", "define"], c: 1 },
-            { q: "What is the output of 2**3?", a: ["6", "8", "9"], c: 1 },
-            { q: "Is Python compiled or interpreted?", a: ["Compiled", "Interpreted", "Both"], c: 1 }
-        ],
-        web: [
-            { q: "What does HTML stand for?", a: ["Hyper Text Markup Language", "High Tech Modern Language", "Hyper Tool Multi Language"], c: 0 },
-            { q: "Which CSS property controls text size?", a: ["font-style", "text-size", "font-size"], c: 2 },
-            { q: "Which tag is used for a line break?", a: ["<lb>", "<br>", "<break>"], c: 1 }
-        ]
+    let state = {
+        currentLang: '',
+        testIndex: 0,
+        score: 0,
+        progress: {}
     };
 
+    // Navigation
     function switchView(view) {
         document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
         document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
@@ -233,111 +207,131 @@
         event.target.classList.add('active');
     }
 
-    function renderTags() {
-        ['company', 'location', 'role'].forEach(type => {
-            const container = document.getElementById(`${type}-tags`);
-            container.innerHTML = state[`${type}s`].map((val, i) => `<div class="tag">${val} <i class="fas fa-times" onclick="removePref('${type}', ${i})" style="cursor:pointer"></i></div>`).join('');
-        });
-    }
+    // Search Engine
+    function performSearch() {
+        const query = document.getElementById('global-search').value.toLowerCase().trim();
+        if (!query) return;
 
-    function addPref(type) {
-        const input = document.getElementById(`${type}-input`);
-        if (input.value.trim()) {
-            state[`${type}s`].push(input.value.trim());
-            input.value = '';
-            renderTags();
+        const data = engineData[query];
+        if (data) {
+            state.currentLang = query;
+            document.getElementById('learning-content').style.display = 'block';
+            document.getElementById('dynamic-notes').innerHTML = data.notes;
+            document.getElementById('test-subject-name').innerText = query.toUpperCase();
+            updateProgressUI();
+            window.scrollTo({ top: 600, behavior: 'smooth' });
+        } else {
+            alert("Language not found in engine. Use 'Creator Mode' to add it!");
         }
     }
 
-    function removePref(type, i) {
-        state[`${type}s`].splice(i, 1);
-        renderTags();
+    function updateProgressUI() {
+        const p = state.progress[state.currentLang] || 0;
+        document.getElementById('mastery-fill').style.width = p + '%';
+        document.getElementById('mastery-text').innerText = p + '% Completed';
     }
 
-    function scanJobs() {
-        const feed = document.getElementById('job-feed');
-        feed.innerHTML = '<div style="text-align:center; padding:5rem;"><i class="fas fa-spinner fa-spin" style="font-size:3rem; color:var(--primary);"></i><p style="margin-top:1rem;">Scanning global boards...</p></div>';
+    // Dynamic Test
+    function startDynamicTest() {
+        state.testIndex = 0;
+        state.score = 0;
+        document.getElementById('test-modal').style.display = 'block';
+        renderModalQuestion();
+    }
+
+    function renderModalQuestion() {
+        const data = engineData[state.currentLang].questions[state.testIndex];
+        document.getElementById('modal-q-title').innerText = `Question ${state.testIndex + 1} / 3`;
+        document.getElementById('modal-q-text').innerText = data.q;
+        document.getElementById('modal-feedback').innerText = '';
         
-        setTimeout(() => {
-            const results = [
-                { c: state.companies[0] || 'Tech Giant', r: state.roles[0] || 'Software Engineer', l: state.locations[0] || 'Remote', s: 'LinkedIn' },
-                { c: state.companies[1] || 'Startup X', r: state.roles[1] || 'Full Stack Dev', l: 'Hybrid', s: 'Naukri' }
-            ];
-            feed.innerHTML = results.map(j => `
-                <div class="job-item">
-                    <div>
-                        <h4 style="font-size:1.2rem;">${j.r}</h4>
-                        <p style="color:var(--text-gray);">${j.c} • <i class="fas fa-map-marker-alt"></i> ${j.l}</p>
-                    </div>
-                    <div style="text-align:right;">
-                        <span style="background:rgba(0,200,150,0.1); color:var(--primary); padding:4px 10px; border-radius:5px; font-size:0.7rem; font-weight:800;">${j.s}</span>
-                        <button class="btn-icon" style="width:auto; padding:0 1rem; margin-top:10px; font-size:0.7rem;">DETAILS</button>
-                    </div>
-                </div>
-            `).join('');
-        }, 1500);
+        const container = document.getElementById('modal-options');
+        container.innerHTML = data.a.map((opt, i) => `<button class="option-btn" onclick="checkModalAnswer(${i})">${opt}</button>`).join('');
     }
 
-    function showNotes(tech, el) {
-        document.querySelectorAll('.tech-btn').forEach(b => b.classList.remove('active'));
-        el.classList.add('active');
-        const data = notesData[tech];
-        document.getElementById('notes-display').innerHTML = `<h2>${data.title}</h2>${data.content}<button class="btn-primary" onclick="switchView('mock')">Take a Test</button>`;
-    }
-
-    function startTest(subject) {
-        state.test = { subject, qIndex: 0, score: 0, active: true };
-        document.getElementById('test-setup').style.display = 'none';
-        document.getElementById('test-active').style.display = 'block';
-        renderQuestion();
-    }
-
-    function renderQuestion() {
-        const qData = questions[state.test.subject][state.test.qIndex];
-        document.getElementById('test-progress').innerText = `Question ${state.test.qIndex + 1}/3`;
-        document.getElementById('test-score').innerText = `Score: ${state.test.score}`;
-        document.getElementById('question-text').innerText = qData.q;
-        document.getElementById('test-feedback').innerText = '';
-        
-        const container = document.getElementById('options-container');
-        container.innerHTML = qData.a.map((opt, i) => `<button class="option-btn" onclick="checkAnswer(${i})">${opt}</button>`).join('');
-    }
-
-    function checkAnswer(i) {
-        const qData = questions[state.test.subject][state.test.qIndex];
+    function checkModalAnswer(i) {
+        const data = engineData[state.currentLang].questions[state.testIndex];
         const btns = document.querySelectorAll('.option-btn');
         
-        if (i === qData.c) {
+        if (i === data.c) {
             btns[i].classList.add('correct');
-            state.test.score += 10;
-            document.getElementById('test-feedback').innerHTML = '<span style="color:var(--primary)">Correct! +10 Points</span>';
+            state.score += 33.3;
+            document.getElementById('modal-feedback').innerHTML = '<span style="color:var(--primary)">Correct!</span>';
         } else {
             btns[i].classList.add('wrong');
-            btns[qData.c].classList.add('correct');
-            document.getElementById('test-feedback').innerHTML = '<span style="color:#ef4444">Incorrect!</span>';
+            btns[data.c].classList.add('correct');
+            document.getElementById('modal-feedback').innerHTML = '<span style="color:#ef4444">Incorrect!</span>';
         }
 
         setTimeout(() => {
-            state.test.qIndex++;
-            if (state.test.qIndex < 3) renderQuestion();
-            else finishTest();
+            state.testIndex++;
+            if (state.testIndex < 3) renderModalQuestion();
+            else finishModalTest();
         }, 1500);
     }
 
-    function finishTest() {
-        document.getElementById('test-active').style.display = 'none';
-        document.getElementById('test-result').style.display = 'block';
-        document.getElementById('final-score').innerText = `Your Final Score: ${state.test.score} / 30`;
+    function finishModalTest() {
+        state.progress[state.currentLang] = Math.min(100, (state.progress[state.currentLang] || 0) + 50);
+        updateProgressUI();
+        document.getElementById('modal-q-text').innerText = `Test Complete! Your Score: ${Math.round(state.score)}%`;
+        document.getElementById('modal-options').innerHTML = `<button class="btn-primary" onclick="closeTest()">Return to Notes</button>`;
     }
 
-    function resetTest() {
-        document.getElementById('test-result').style.display = 'none';
-        document.getElementById('test-setup').style.display = 'block';
+    function closeTest() {
+        document.getElementById('test-modal').style.display = 'none';
     }
 
-    // Init
-    renderTags();
-    showNotes('csharp', document.querySelector('.tech-btn'));
+    // Creator Mode
+    function saveCustomContent() {
+        const lang = document.getElementById('create-lang').value.toLowerCase().trim();
+        const notes = document.getElementById('create-notes').value;
+        const q = document.getElementById('create-q').value;
+        const o1 = document.getElementById('create-o1').value;
+        const o2 = document.getElementById('create-o2').value;
+        const o3 = document.getElementById('create-o3').value;
+
+        if (!lang || !notes || !q || !o1) {
+            alert("Please fill all fields!");
+            return;
+        }
+
+        engineData[lang] = {
+            notes: notes,
+            questions: [
+                { q: q, a: [o1, o2, o3], c: 0 },
+                { q: "What is the primary use of " + lang + "?", a: ["Development", "Design", "Testing"], c: 0 },
+                { q: "Is " + lang + " popular in 2026?", a: ["Yes", "No", "Maybe"], c: 0 }
+            ]
+        };
+
+        alert(lang.toUpperCase() + " added to the Learning Engine!");
+        switchView('learning');
+        document.getElementById('global-search').value = lang;
+        performSearch();
+    }
+
+    // Job Tracker
+    function scanJobs() {
+        const c = document.getElementById('track-company').value;
+        const r = document.getElementById('track-role').value;
+        const l = document.getElementById('track-loc').value;
+        
+        const results = document.getElementById('job-results');
+        results.innerHTML = '<div style="text-align:center; padding:3rem;"><i class="fas fa-circle-notch fa-spin" style="font-size:2rem; color:var(--primary);"></i></div>';
+        
+        setTimeout(() => {
+            results.innerHTML = `
+                <div style="background:rgba(255,255,255,0.02); border:1px solid var(--card-border); padding:1.5rem; border-radius:16px; display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                        <h4>${r || 'Software Engineer'}</h4>
+                        <p style="color:var(--text-gray);">${c || 'Global Tech'} • ${l || 'Remote'}</p>
+                    </div>
+                    <button class="btn-primary" style="padding:0.5rem 1.5rem; font-size:0.8rem;">APPLY NOW</button>
+                </div>
+            `;
+        }, 1500);
+    }
 </script>
+
 </body>
 </html>
