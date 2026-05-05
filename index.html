@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPulse | Premium Career Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00c896;
+            --primary-glow: rgba(0, 200, 150, 0.3);
+            --bg-dark: #0a0c10;
+            --card-bg: #161b22;
+            --card-border: #30363d;
+            --text-white: #f0f6fc;
+            --text-gray: #8b949e;
+            --glass: rgba(22, 27, 34, 0.8);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* Navigation */
+        nav {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            padding: 1rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            padding: 0.5rem;
+            border-radius: 100px;
+            border: 1px solid var(--card-border);
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 0.6rem 1.2rem;
+            border-radius: 100px;
+        }
+
+        .nav-link.active {
+            color: white;
+            background: var(--primary);
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 2rem 4rem;
+            text-align: center;
+            background: radial-gradient(circle at top, rgba(0, 200, 150, 0.1) 0%, transparent 70%);
+        }
+
+        .hero-badge {
+            background: rgba(0, 200, 150, 0.1);
+            color: var(--primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: 1px solid var(--primary);
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 200, 150, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 200, 150, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 200, 150, 0); }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            text-shadow: 0 0 30px var(--primary-glow);
+        }
+
+        .hero p {
+            color: var(--text-gray);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        /* Dashboard Grid */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+
+        .view-section {
+            display: none;
+            animation: slideUp 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .view-section.active { display: block; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards & Glassmorphism */
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Job Tracker Specifics */
+        .tracker-layout {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 2rem;
+        }
+
+        .input-group {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 0.5rem;
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            flex: 1;
+            outline: none;
+        }
+
+        .btn-icon {
+            background: var(--primary);
+            color: var(--bg-dark);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .tag {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--card-border);
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0.25rem;
+        }
+
+        .job-item {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .job-item:hover {
+            background: rgba(0, 200, 150, 0.05);
+            border-color: var(--primary);
+        }
+
+        /* Interview Prep Specifics */
+        .role-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .role-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 2rem;
+            border-radius: 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .role-box i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .role-box.active {
+            background: rgba(0, 200, 150, 0.1);
+            border-color: var(--primary);
+            box-shadow: 0 0 30px var(--primary-glow);
+        }
+
+        /* Roadmap Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -3rem;
+            top: 0;
+            width: 32px;
+            height: 32px;
+            background: var(--bg-dark);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        /* Mock Interview Interface */
+        .interview-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .exp-toggle {
+            display: flex;
+            background: rgba(255,255,255,0.05);
+            padding: 0.5rem;
+            border-radius: 100px;
+            width: fit-content;
+            margin: 0 auto 3rem;
+            border: 1px solid var(--card-border);
+        }
+
+        .exp-btn {
+            padding: 0.8rem 2rem;
+            border-radius: 100px;
+            border: none;
+            background: transparent;
+            color: var(--text-gray);
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .exp-btn.active {
+            background: var(--primary);
+            color: var(--bg-dark);
+        }
+
+        .terminal {
+            background: #0d1117;
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 3rem;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .terminal::before {
+            content: '● ● ●';
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            color: var(--card-border);
+            letter-spacing: 5px;
+        }
+
+        .question-display {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--bg-dark);
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px var(--primary-glow);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--bg-dark);
+            padding: 1.5rem;
+            text-align: center;
+            font-weight: 700;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        @media (max-width: 1000px) {
+            .tracker-layout { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+            nav { padding: 1rem 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        <i class="fas fa-bolt"></i>
+        CAREERPULSE PRO
+    </div>
+    <div class="nav-links">
+        <a class="nav-link active" onclick="switchView('tracker')">Job Tracker</a>
+        <a class="nav-link" onclick="switchView('prep')">Syllabus & Prep</a>
+        <a class="nav-link" onclick="switchView('mock')">Mock Interview</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-badge">2026 PREMIUM EDITION</div>
+    <h1 id="hero-title">Master Your <span>Career Path</span></h1>
+    <p id="hero-desc">The ultimate end-to-end platform for job monitoring, role-specific preparation, and AI-driven mock interviews.</p>
+</section>
+
+<div class="container">
+    <!-- JOB TRACKER -->
+    <section id="tracker-view" class="view-section active">
+        <div class="tracker-layout">
+            <aside>
+                <div class="glass-card">
+                    <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-sliders-h" style="color: var(--primary); margin-right: 10px;"></i> Configuration</h3>
+                    
+                    <label style="font-size: 0.75rem; color: var(--text-gray); font-weight: 800; text-transform: uppercase;">Target Companies</label>
+                    <div class="input-group">
+                        <input type="text" id="company-input" placeholder="e.g. Google, Stripe">
+                        <button class="btn-icon" onclick="addPref('company')"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <div id="company-tags" style="margin-bottom: 2rem;"></div>
+
+                    <label style="font-size: 0.75rem; color: var(--text-gray); font-weight: 800; text-transform: uppercase;">Job Roles</label>
+                    <div class="input-group">
+                        <input type="text" id="role-input" placeholder="e.g. Frontend Engineer">
+                        <button class="btn-icon" onclick="addPref('role')"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <div id="role-tags" style="margin-bottom: 2rem;"></div>
+
+                    <button class="btn-primary" style="width: 100%;" onclick="scanJobs()">
+                        <i class="fas fa-radar"></i> START SCANNING
+                    </button>
+                </div>
+            </aside>
+            <main>
+                <div class="glass-card" style="min-height: 500px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h2 style="font-size: 1.5rem;">Live Monitoring Feed</h2>
+                        <div id="scan-status" style="color: var(--text-gray); font-size: 0.9rem;">
+                            <i class="fas fa-circle" style="font-size: 8px; margin-right: 5px;"></i> System Idle
+                        </div>
+                    </div>
+                    <div id="job-feed">
+                        <div style="text-align: center; padding: 5rem 0;">
+                            <i class="fas fa-search" style="font-size: 3rem; color: var(--card-border); margin-bottom: 1.5rem;"></i>
+                            <p style="color: var(--text-gray);">No active alerts. Configure your targets and start scanning.</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- SYLLABUS & PREP -->
+    <section id="prep-view" class="view-section">
+        <div class="role-selector">
+            <div class="role-box active" onclick="selectRole('Frontend', this)">
+                <i class="fab fa-react"></i>
+                <h3>Frontend</h3>
+                <p style="font-size: 0.8rem; color: var(--text-gray); margin-top: 0.5rem;">React, Vue, Web Performance</p>
+            </div>
+            <div class="role-box" onclick="selectRole('Backend', this)">
+                <i class="fas fa-database"></i>
+                <h3>Backend</h3>
+                <p style="font-size: 0.8rem; color: var(--text-gray); margin-top: 0.5rem;">Node, Python, System Design</p>
+            </div>
+            <div class="role-box" onclick="selectRole('Full Stack', this)">
+                <i class="fas fa-layer-group"></i>
+                <h3>Full Stack</h3>
+                <p style="font-size: 0.8rem; color: var(--text-gray); margin-top: 0.5rem;">End-to-End Architecture</p>
+            </div>
+            <div class="role-box" onclick="selectRole('DevOps', this)">
+                <i class="fas fa-cloud"></i>
+                <h3>DevOps</h3>
+                <p style="font-size: 0.8rem; color: var(--text-gray); margin-top: 0.5rem;">CI/CD, AWS, Kubernetes</p>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <h2 id="prep-title" style="font-size: 2rem; margin-bottom: 3rem;">Frontend Developer <span>Syllabus</span></h2>
+            <div class="timeline" id="roadmap-container">
+                <!-- Roadmap items injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- MOCK INTERVIEW -->
+    <section id="mock-view" class="view-section">
+        <div class="interview-container">
+            <div class="exp-toggle">
+                <button class="exp-btn active" id="btn-fresher" onclick="setExp('fresher')">FRESHER</button>
+                <button class="exp-btn" id="btn-experienced" onclick="setExp('experienced')">EXPERIENCED</button>
+            </div>
+
+            <div class="terminal">
+                <div id="mock-start">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">AI Mock Session</h2>
+                    <p style="color: var(--text-gray); margin-bottom: 3rem;">Practice with real-world technical and behavioral questions.</p>
+                    <button class="btn-primary" onclick="startMock()">Initialize Session</button>
+                </div>
+                <div id="mock-active" style="display: none;">
+                    <div style="color: var(--primary); font-weight: 800; margin-bottom: 1rem; letter-spacing: 2px;" id="q-count">QUESTION 1 / 5</div>
+                    <div class="question-display" id="q-text">What is the difference between Virtual DOM and Real DOM?</div>
+                    <button class="btn-primary" onclick="nextQ()">Next Question</button>
+                </div>
+                <div id="mock-end" style="display: none;">
+                    <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--primary); margin-bottom: 2rem;"></i>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Session Complete</h2>
+                    <p style="color: var(--text-gray); margin-bottom: 3rem;">You've successfully completed the mock interview.</p>
+                    <button class="btn-primary" onclick="resetMock()">Restart Session</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    Still Got Doubts? Call +91 844-844-0710
+</footer>
+
+<script>
+    // State
+    let state = {
+        companies: ['Google', 'Amazon', 'Stripe'],
+        roles: ['Frontend Engineer', 'Product Manager'],
+        experience: 'fresher',
+        currentQ: 0,
+        roleData: {
+            'Frontend': [
+                { t: 'Modern JavaScript', d: 'Master ES6+, Closures, Promises, and Async/Await patterns.' },
+                { t: 'React Ecosystem', d: 'Deep dive into Hooks, Context API, and State Management.' },
+                { t: 'Web Performance', d: 'Core Web Vitals, Lazy Loading, and Code Splitting.' },
+                { t: 'Testing & CI/CD', d: 'Unit testing with Jest and E2E with Cypress.' }
+            ],
+            'Backend': [
+                { t: 'System Design', d: 'Scalability, Load Balancing, and Microservices architecture.' },
+                { t: 'Database Mastery', d: 'SQL Optimization, NoSQL patterns, and Caching with Redis.' },
+                { t: 'API Security', d: 'OAuth2, JWT, and Rate Limiting strategies.' },
+                { t: 'Cloud Infrastructure', d: 'Serverless, Docker, and Kubernetes basics.' }
+            ]
+        },
+        questions: {
+            fresher: [
+                "Explain the concept of Hoisting in JavaScript.",
+                "What are the different types of CSS positioning?",
+                "How does the 'this' keyword work in JS?",
+                "What is the difference between == and ===?",
+                "Explain the Box Model in CSS."
+            ],
+            experienced: [
+                "How would you optimize a React application with 10,000+ list items?",
+                "Explain the trade-offs between Client-side and Server-side rendering.",
+                "How do you handle state management in a large-scale micro-frontend architecture?",
+                "Describe a complex technical challenge you solved recently.",
+                "How do you ensure web accessibility (A11y) in a complex UI?"
+            ]
+        }
+    };
+
+    // Navigation
+    function switchView(view) {
+        document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        document.getElementById(`${view}-view`).classList.add('active');
+        event.target.classList.add('active');
+
+        const titles = {
+            tracker: 'Master Your <span>Career Path</span>',
+            prep: 'Role-Specific <span>Syllabus</span>',
+            mock: 'AI-Powered <span>Mock Interview</span>'
+        };
+        document.getElementById('hero-title').innerHTML = titles[view];
+    }
+
+    // Tracker Logic
+    function renderTags() {
+        const cBox = document.getElementById('company-tags');
+        cBox.innerHTML = state.companies.map((c, i) => `<div class="tag">${c} <i class="fas fa-times" onclick="removePref('company', ${i})" style="cursor:pointer"></i></div>`).join('');
+        const rBox = document.getElementById('role-tags');
+        rBox.innerHTML = state.roles.map((r, i) => `<div class="tag">${r} <i class="fas fa-times" onclick="removePref('role', ${i})" style="cursor:pointer"></i></div>`).join('');
+    }
+
+    function addPref(type) {
+        const input = document.getElementById(`${type}-input`);
+        if (input.value.trim()) {
+            state[`${type}s`].push(input.value.trim());
+            input.value = '';
+            renderTags();
+        }
+    }
+
+    function removePref(type, i) {
+        state[`${type}s`].splice(i, 1);
+        renderTags();
+    }
+
+    function scanJobs() {
+        const status = document.getElementById('scan-status');
+        status.innerHTML = '<i class="fas fa-circle" style="font-size: 8px; margin-right: 5px; color: var(--primary);"></i> Scanning Database...';
+        
+        setTimeout(() => {
+            const feed = document.getElementById('job-feed');
+            const mockData = [
+                { c: state.companies[0] || 'TechCorp', r: state.roles[0] || 'Engineer', l: 'Remote', t: 'Just Now' },
+                { c: state.companies[1] || 'Innovate', r: state.roles[1] || 'Developer', l: 'San Francisco', t: '2h ago' },
+                { c: 'Global AI', r: state.roles[0] || 'Engineer', l: 'London', t: '5h ago' }
+            ];
+            
+            feed.innerHTML = mockData.map(j => `
+                <div class="job-item">
+                    <div>
+                        <h4 style="font-size: 1.1rem; margin-bottom: 0.2rem;">${j.r}</h4>
+                        <p style="color: var(--text-gray); font-size: 0.85rem;">${j.c} • ${j.l}</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="font-size: 0.75rem; color: var(--primary); font-weight: 700; margin-bottom: 0.5rem;">${j.t}</p>
+                        <button class="btn-icon" style="width: auto; padding: 0 1rem; font-size: 0.7rem;">APPLY</button>
+                    </div>
+                </div>
+            `).join('');
+            status.innerHTML = '<i class="fas fa-circle" style="font-size: 8px; margin-right: 5px;"></i> System Idle';
+        }, 2000);
+    }
+
+    // Prep Logic
+    function selectRole(role, el) {
+        document.querySelectorAll('.role-box').forEach(b => b.classList.remove('active'));
+        el.classList.add('active');
+        document.getElementById('prep-title').innerHTML = `${role} Developer <span>Syllabus</span>`;
+        
+        const data = state.roleData[role] || state.roleData['Frontend'];
+        document.getElementById('roadmap-container').innerHTML = data.map((s, i) => `
+            <div class="timeline-item">
+                <div class="timeline-dot">${i+1}</div>
+                <h3>${s.t}</h3>
+                <p style="color: var(--text-gray);">${s.d}</p>
+            </div>
+        `).join('');
+    }
+
+    // Mock Logic
+    function setExp(e) {
+        state.experience = e;
+        document.getElementById('btn-fresher').classList.toggle('active', e === 'fresher');
+        document.getElementById('btn-experienced').classList.toggle('active', e === 'experienced');
+    }
+
+    function startMock() {
+        state.currentQ = 0;
+        document.getElementById('mock-start').style.display = 'none';
+        document.getElementById('mock-active').style.display = 'block';
+        updateQ();
+    }
+
+    function updateQ() {
+        const qs = state.questions[state.experience];
+        document.getElementById('q-count').innerText = `QUESTION ${state.currentQ + 1} / 5`;
+        document.getElementById('q-text').innerText = qs[state.currentQ];
+    }
+
+    function nextQ() {
+        state.currentQ++;
+        if (state.currentQ < 5) updateQ();
+        else {
+            document.getElementById('mock-active').style.display = 'none';
+            document.getElementById('mock-end').style.display = 'block';
+        }
+    }
+
+    function resetMock() {
+        document.getElementById('mock-end').style.display = 'none';
+        document.getElementById('mock-start').style.display = 'block';
+    }
+
+    // Init
+    renderTags();
+    selectRole('Frontend', document.querySelector('.role-box'));
+</script>
+
+</body>
+</html>
